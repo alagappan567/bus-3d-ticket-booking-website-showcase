@@ -30,7 +30,7 @@ choose, so your site will not be a copy.
 | 0 | [Master brief](#0-master-brief-paste-this-first) | · |
 | 1 | [Fleet, routes and fares](#1-fleet-routes-and-fares) | · |
 | 2 | [Design: glass and coach colours](#2-design-glass-and-coach-colours) | · |
-| 3 | [The DRD logo drives in on white](#3-the-drd-logo-drives-in-on-white) | [01-logo-intro.png](screenshots/01-logo-intro.png) |
+| 3 | [The DRD logo drives in on white](#3-the-drd-logo-drives-in-on-white) | — |
 | 4 | [Warm-up and quality check behind the white](#4-warm-up-and-quality-check-behind-the-white) | · |
 | 5 | [The logo flies into the navbar](#5-the-logo-flies-into-the-navbar) | [02-logo-flight.png](screenshots/02-logo-flight.png) |
 | 6 | [Navbar and route picker](#6-navbar-and-route-picker) | [04-route-picker.png](screenshots/04-route-picker.png) |

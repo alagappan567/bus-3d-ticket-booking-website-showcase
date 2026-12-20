@@ -23,7 +23,7 @@ Five coaches on a race track at sunset. Swipe between them, walk in through the 
 | 🧩 **[prompts.md](prompts.md)** | 19 short prompts for an AI coding agent, one for each part, in the order to paste them |
 | ⚙️ **[pseudocode.md](pseudocode.md)** | The logic behind 20 moving parts, in plain steps |
 | 📖 **[how-we-made.md](how-we-made.md)** | The whole story: decisions, design, models, speed, phones, testing |
-| 🖼️ **[screenshots](screenshots)** | All 10 screens in full size |
+| 🖼️ **[screenshots](screenshots)** | All 9 screens in full size |
 
 > **The source code is private and is not in this repo.** Everything here is for building your own version.
 
@@ -43,7 +43,7 @@ Five coaches on a race track at sunset. Swipe between them, walk in through the 
 </tr>
 <tr>
 <td align="center"><h2>~1,100</h2>traced points in the logo</td>
-<td align="center"><h2>3</h2>layers in the logo's flight</td>
+<td align="center"><h2>1</h2>backflip into the navbar</td>
 <td align="center"><h2>11 → 52</h2>fps on a laptop chip</td>
 </tr>
 </table>
@@ -54,105 +54,92 @@ Five coaches on a race track at sunset. Swipe between them, walk in through the 
 
 ## Take the tour
 
-### 1. The logo drives in
+### Arrive
 
-<img src="screenshots/01-logo-intro.png" alt="The DRD logo on a plain white screen, the coach just stopped and its lamps lit" width="100%">
+**1 · The logo flies in.** Behind the white, the showroom warms up and times its own frames to pick the best quality this device can hold at 60 fps. Then the bus crouches, kicks the white away and backflips into the navbar over the live site.
 
-The Dhamtari Roadways logo, traced from the original artwork into about 1,100 points, comes to life on plain white with CSS alone: the coach and its name drive in together under a heavy motion blur, brake, the nose dips and the lamps ignite. After that nothing moves until it flies.
+<sub>Build it: [prompt 3](prompts.md#3-the-drd-logo-drives-in-on-white), [4](prompts.md#4-warm-up-and-quality-check-behind-the-white), [5](prompts.md#5-the-logo-flies-into-the-navbar) · How it works: [pseudocode 2](pseudocode.md#2-the-logo-drives-in), [3](pseudocode.md#3-warm-up-before-the-first-frame), [4](pseudocode.md#4-calibrate-on-real-frames), [6](pseudocode.md#6-the-logo-flies-to-the-navbar), [7](pseudocode.md#7-handing-over-to-the-navbar)</sub>
 
-<sub>Build it: [prompt 3](prompts.md#3-the-drd-logo-drives-in-on-white) · How it works: [pseudocode 2](pseudocode.md#2-the-logo-drives-in)</sub>
-
-<br>
-
-### 2. The white lifts, the logo flies
-
-<img src="screenshots/02-logo-flight.png" alt="The logo in mid-flight to the navbar over the live showroom" width="100%">
-
-Behind the white, the showroom warms up and times its own frames to pick the best quality this device can hold at 60 fps. Then the white lifts first and the logo flies into the navbar over the live site, as three layers, so the name splits into two lines on the way.
-
-<sub>Build it: [prompt 4](prompts.md#4-warm-up-and-quality-check-behind-the-white), [5](prompts.md#5-the-logo-flies-into-the-navbar) · How it works: [pseudocode 3](pseudocode.md#3-warm-up-before-the-first-frame), [4](pseudocode.md#4-calibrate-on-real-frames), [6](pseudocode.md#6-the-logo-flies-to-the-navbar), [7](pseudocode.md#7-handing-over-to-the-navbar)</sub>
-
-<br>
-
-### 3. Five coaches on a race track
-
-<img src="screenshots/03-showroom.png" alt="A coach parked on the track with its name in 3D letters and the coach card" width="100%">
-
-Drag, swipe or scroll: the coach pulls away, the next one glides in with its wheels turning, and settles on its springs. Its name rises out of the track in huge lacquered letters, and the whole site takes on its colours.
-
-**One real coach model is behind all five.** It is measured when it loads, the sleepers get a raised roof for two decks of berths, and each livery is painted in a shader.
+**2 · Five coaches on a race track.** Drag, swipe or scroll: the coach pulls away, the next one glides in with its wheels turning, and settles on its springs. Its name rises out of the track in huge lacquered letters, and the whole site takes on its colours. One real coach model is behind all five: it is measured when it loads, the sleepers get a raised roof for two decks of berths, and each livery is painted in a shader.
 
 <sub>Build it: [prompt 8](prompts.md#8-one-real-coach-five-coaches), [10](prompts.md#10-showroom-swipe-between-coaches), [11](prompts.md#11-showroom-the-3d-name-letters), [12](prompts.md#12-showroom-the-coach-card) · How it works: [pseudocode 9](pseudocode.md#9-one-coach-model-five-coaches), [12](pseudocode.md#12-swipe-roll-out-roll-in), [13](pseudocode.md#13-letters-rise-and-sink), [14](pseudocode.md#14-keep-the-coach-in-the-free-strip)</sub>
 
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><img src="screenshots/02-logo-flight.png" alt="The logo backflipping into the navbar over the live showroom" width="100%"><br><sub><b>1</b> · The logo flies in</sub></td>
+<td width="50%" align="center" valign="top"><img src="screenshots/03-showroom.png" alt="A coach parked on the track with its name in 3D letters and the coach card" width="100%"><br><sub><b>2</b> · Five coaches</sub></td>
+</tr>
+</table>
+
 <br>
 
-### 4. Pick a route and a night
+### Choose and step in
 
-<img src="screenshots/04-route-picker.png" alt="The route picker with five routes and seven date chips" width="100%">
-
-Five routes between Indian cities and the next seven nights. A change updates the LED route board on the coach and which seats are booked. The same trip always shows the same booked seats.
+**3 · Pick a route and a night.** Five routes between Indian cities and the next seven nights. A change updates the LED route board on the coach and which seats are booked. The same trip always shows the same booked seats.
 
 <sub>Build it: [prompt 1](prompts.md#1-fleet-routes-and-fares), [6](prompts.md#6-navbar-and-route-picker) · How it works: [pseudocode 1](pseudocode.md#1-seat-map-from-a-seed)</sub>
 
-<br>
-
-### 5. Step inside
-
-<img src="screenshots/05-cabin.png" alt="Inside a coach, looking down the aisle" width="100%">
-
-The camera walks to the door, the coach's own door opens, and it climbs the steps into the aisle. Drag to look around. Real seats, berths with bedding and curtains, walnut suites, and every screen playing the same video.
+**4 · Step inside.** The camera walks to the door, the coach's own door opens, and it climbs the steps into the aisle. Drag to look around. Real seats, berths with bedding and curtains, walnut suites, and every screen playing the same video.
 
 <sub>Build it: [prompt 9](prompts.md#9-cabins-seats-berths-and-suites), [13](prompts.md#13-step-inside) · How it works: [pseudocode 11](pseudocode.md#11-seat-colours-without-new-draws), [15](pseudocode.md#15-walk-in-through-the-door)</sub>
 
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><img src="screenshots/04-route-picker.png" alt="The route picker with five routes and seven date chips" width="100%"><br><sub><b>3</b> · Route and night</sub></td>
+<td width="50%" align="center" valign="top"><img src="screenshots/05-cabin.png" alt="Inside a coach, looking down the aisle" width="100%"><br><sub><b>4</b> · Step inside</sub></td>
+</tr>
+</table>
+
 <br>
 
-### 6. Lift the roof
+### Choose your place
 
-<img src="screenshots/06-seat-map.png" alt="Top view of the coach with the roof cut away and every seat a coloured tile" width="100%">
-
-Top view slices the roof off down to the deck you choose. Every place becomes a tile: green free, red booked, amber yours.
+**5 · Lift the roof.** Top view slices the roof off down to the deck you choose. Every place becomes a tile: green free, red booked, amber yours.
 
 <sub>Build it: [prompt 14](prompts.md#14-inside-walk-top-view-and-decks) · How it works: [pseudocode 16](pseudocode.md#16-look-walk-and-cut-away-the-roof)</sub>
 
-<br>
-
-### 7. Sit in your seat
-
-<img src="screenshots/07-seat-card.png" alt="A paper boarding pass over the view from the chosen seat" width="100%">
-
-Click a seat and the camera walks the aisle and slips into it, never through a wall. You see the coach from that seat, and a paper boarding pass slides in.
+**6 · Sit in your seat.** Click a seat and the camera walks the aisle and slips into it, never through a wall. You see the coach from that seat, and a paper boarding pass slides in.
 
 <sub>Build it: [prompt 15](prompts.md#15-pick-a-seat-the-boarding-pass) · How it works: [pseudocode 17](pseudocode.md#17-into-the-seat-along-the-aisle)</sub>
 
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><img src="screenshots/06-seat-map.png" alt="Top view of the coach with the roof cut away and every seat a coloured tile" width="100%"><br><sub><b>5</b> · Lift the roof</sub></td>
+<td width="50%" align="center" valign="top"><img src="screenshots/07-seat-card.png" alt="A paper boarding pass over the view from the chosen berth" width="100%"><br><sub><b>6</b> · Sit in your seat</sub></td>
+</tr>
+</table>
+
 <br>
 
-### 8. Review and pay
+### Book
 
-<img src="screenshots/08-checkout.png" alt="The Review and pay sheet next to the coach" width="100%">
-
-Boarding and dropping points, passengers, add-ons, UPI, card or net banking, and a fare summary with GST. A demo: no real payment is taken and nothing is sent.
+**7 · Review and pay.** Boarding and dropping points, passengers, add-ons, UPI, card or net banking, and a fare summary with GST. A demo: no real payment is taken and nothing is sent.
 
 <sub>Build it: [prompt 16](prompts.md#16-checkout) · How it works: [pseudocode 18](pseudocode.md#18-fares-and-the-bill)</sub>
 
-<br>
-
-### 9. Your e-ticket
-
-<img src="screenshots/09-ticket.png" alt="The e-ticket with route, passengers, PNR and QR code" width="100%">
-
-The coach drives off down the track, and your e-ticket arrives with a PNR, a QR code and a barcode. Print it or add it to your calendar.
+**8 · Your e-ticket.** The coach drives off down the track, and your e-ticket arrives with a PNR, a QR code and a barcode. Print it or add it to your calendar.
 
 <sub>Build it: [prompt 17](prompts.md#17-payment-and-e-ticket) · How it works: [pseudocode 19](pseudocode.md#19-pay-drive-off-ticket)</sub>
 
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><img src="screenshots/08-checkout.png" alt="The Review and pay sheet next to the coach" width="100%"><br><sub><b>7</b> · Review and pay</sub></td>
+<td width="50%" align="center" valign="top"><img src="screenshots/09-ticket.png" alt="The e-ticket with route, passengers, PNR and QR code" width="100%"><br><sub><b>8</b> · Your e-ticket</sub></td>
+</tr>
+</table>
+
 <br>
 
-### 10. On a phone
+### On a phone
 
-<img src="screenshots/10-mobile.png" alt="The showroom on a phone, with the coach card as a bottom sheet" width="100%">
-
-On phones the cards become bottom sheets, and the camera lifts the coach so it always sits above them.
+**9 · On a phone.** On phones the cards become bottom sheets, and the camera lifts the coach so it always sits above them.
 
 <sub>Build it: [prompt 18](prompts.md#18-final-check) · How it works: [pseudocode 14](pseudocode.md#14-keep-the-coach-in-the-free-strip), [20](pseudocode.md#20-after-landing-only-step-down)</sub>
+
+<div align="center">
+<img src="screenshots/10-mobile.png" alt="The showroom on a phone, with the coach card as a bottom sheet" width="40%"><br>
+<sub><b>9</b> · On a phone</sub>
+</div>
 
 ---
 

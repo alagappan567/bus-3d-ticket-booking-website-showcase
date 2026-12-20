@@ -4,7 +4,12 @@ Dhamtari Roadways is a one-page site for booking a seat on an overnight coach. T
 
 This document explains how it was put together. There is no source code here. The mechanics are in [pseudocode.md](pseudocode.md). To build it yourself with an AI coding agent, use [prompts.md](prompts.md).
 
-![ORION parked on the race track at sunset, its name in tall 3D letters behind it and the booking card below](screenshots/03-showroom.png)
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><img src="screenshots/03-showroom.png" alt="ORION parked on the race track at sunset, its name in tall 3D letters behind it and the booking card below" width="100%"><br><sub>The showroom</sub></td>
+<td width="50%" align="center" valign="top"><img src="screenshots/09-ticket.png" alt="The e-ticket with route, passengers, PNR and QR code" width="100%"><br><sub>The e-ticket at the end</sub></td>
+</tr>
+</table>
 
 ## Contents
 
@@ -80,8 +85,6 @@ The 3D loop draws nothing while the logo plays its intro on the white. The sun's
 ### Loader: the logo drives in
 A white screen with the logo, up to 420 px wide. The logo was traced from the original artwork at four times its size and simplified to polygons: about 1,100 points in all. It is drawn as three stacked SVG layers (the mark, DHAMTARI, ROADWAYS) that line up as one logo.
 
-![The DRD logo on plain white, the coach just stopped and its lights coming on](screenshots/01-logo-intro.png)
-
 The timeline, in seconds after the page opens:
 - **0.1:** the whole logo drives in fast from the left, leaning forward: the coach with its big D R D, and the name DHAMTARI ROADWAYS with it, on the same curve. A copy of each part with a strong sideways blur rides along while it is fast and is gone before it stops. A burst of speed lines trails behind.
 - **About 0.7:** it brakes: it overshoots its spot a little, rolls back and stands still by 1.1 s. From 0.6 s the coach's nose dips on the suspension and settles, like a real coach braking.
@@ -100,11 +103,16 @@ Next the showroom starts behind the white. The speed lines and the glow under th
 Integrated Intel graphics skip straight to the first level with lighter effects, because the ambient occlusion pass alone is too heavy for them. If the 3D never gets ready at all (no WebGL, a lost context), a 25-second safety net still lets people in.
 
 ### The flight to the navbar
-When the check is done, the white lifts first: it fades in 0.45 s off the showroom, which is already drawing live behind it. At the same moment the logo starts to blend from its white-page colours to its night colours (0.9 s), and its headlight strip thickens to the navbar's weight.
+When the check is done, the white goes first, so the live showroom is already showing when the logo moves: the bus crouches on the road and kicks the white away.
 
-0.26 s later, with the site mostly visible, the logo flies to its place in the navbar, over the live showroom. The mark and the two words fly as three separate layers, so the one-line name splits into two stacked lines on the way. Each layer follows the same path: it rises first, then glides across, with a 9-pixel dip at take-off. The flight takes 1.3 seconds; the words leave 40 and 80 ms after the mark. It is played as transform-only browser animations, which the compositor runs smoothly even while the 3D keeps drawing and the page is busy.
+Then the logo leaps over the live showroom: one backflip while it shrinks into the navbar lockup, about 0.7 s in the air, and it lands exactly on the navbar's own copy. The logo film is drawn on a canvas by a worker thread, so compiling and drawing the 3D behind it can never make it stutter.
 
-![The logo in mid-flight to the navbar over the live showroom, its name splitting into two lines](screenshots/02-logo-flight.png)
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><img src="screenshots/02-logo-flight.png" alt="The logo backflipping into the navbar over the live showroom" width="100%"><br><sub>The logo backflips into the navbar</sub></td>
+<td width="50%" align="center" valign="top"><img src="screenshots/04-route-picker.png" alt="The route picker open over the showroom, with five routes and seven date chips" width="100%"><br><sub>The route picker</sub></td>
+</tr>
+</table>
 
 When it lands, the navbar's own copy of the logo takes over in the same spot and the loader is removed. With reduced motion there is no flight: the white goes and the navbar logo is simply there.
 
@@ -112,8 +120,6 @@ In the navbar the logo sits in a dark glass pill, 38 px tall. Hover it and the c
 
 ### Top bar and route picker
 The route button in the middle opens "Where to?" and "When?".
-
-![The route picker open over the showroom, with five routes and seven date chips](screenshots/04-route-picker.png)
 
 - **Five routes:** Bengaluru to Goa (560 km), Bengaluru to Hyderabad (575 km), Chennai to Bengaluru (345 km), Mumbai to Goa (590 km) and Chennai to Kochi (690 km). Each has three boarding and three dropping points, and a factor for fares and travel time.
 - **Seven nights** from today, the first two named "Tonight" and "Tomorrow".
@@ -146,7 +152,12 @@ The site opens on ORION, the one with both seats and berths.
 ### Step inside
 "Step inside" is a 6-second walk. The camera comes up to the door (1.6 s), the model's own door animation opens it, the step lights glow in the coach's accent colour, then the camera follows one smooth curve through the doorway, up the steps and into the aisle while the lens widens from 30° to 64°. The path is lifted to match the real coach's floor. The name letters sink into the track, and the door closes behind you.
 
-![Inside a coach, looking down the aisle between the seats](screenshots/05-cabin.png)
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><img src="screenshots/05-cabin.png" alt="Inside a coach, looking down the aisle between the seats" width="100%"><br><sub>Inside, down the aisle</sub></td>
+<td width="50%" align="center" valign="top"><img src="screenshots/06-seat-map.png" alt="Top view with the roof cut away, every seat a coloured tile" width="100%"><br><sub>Top view, roof cut away</sub></td>
+</tr>
+</table>
 
 ### Inside the coach
 **Walk inside.** Drag to look all the way round. The wheel, the arrow keys, W and S, or a slider in the tray move you along the aisle at eye height. Click a booked seat and a short note says so; click a green one and you sit in it.
@@ -155,21 +166,22 @@ The site opens on ORION, the one with both seats and berths.
 
 **Top view.** The roof is cut away by one clipping plane that every coach material shares, lowered to the deck you chose. The camera rises until the whole coach fits, between 11 and 16.5 m above the roof (up to 21 m on a tall phone). From above, every place becomes a flat tile in its seat colour, and the berth curtains are hidden. The tiles are kept just under the bloom threshold, so they stay crisp, while the seat lights at eye level glow.
 
-![Top view with the roof cut away, every seat a coloured tile](screenshots/06-seat-map.png)
-
 The tray at the bottom has the legend (Available, Booked, Your pick), a seat map you can tap, seats left, your picks, the total and "Continue". You can book up to six seats at a time.
 
 ### Your seat and the boarding pass
 The camera walks along the aisle, rises or crouches to the seat's eye height while still in the aisle, slips in through the open side and settles: at a recliner, seated and turned towards the window; in a berth, sitting up against the pillow and looking down the bed at its TV. The trip takes between 1.7 and 4.2 seconds, depending on the distance, and "Back to aisle" walks the same way out.
 
-![A boarding pass for one seat over the view from that seat](screenshots/07-seat-card.png)
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><img src="screenshots/07-seat-card.png" alt="A boarding pass for one berth over the view from that berth" width="100%"><br><sub>The boarding pass</sub></td>
+<td width="50%" align="center" valign="top"><img src="screenshots/08-checkout.png" alt="The Review and pay sheet with boarding points, passengers and payment" width="100%"><br><sub>Review and pay</sub></td>
+</tr>
+</table>
 
 A paper boarding pass slides in: route codes and times, date, boarding point, window or aisle, fare, and the seat number on the stub with a seal and a barcode made from the seat. It tilts up to 8° with the pointer. Buttons: "Book 4A · ₹1,099", "Add & pick more", "Back to aisle", and "Not *satisfied?* See Eclipse", which dips to black and walks you into the next coach up.
 
 ### Checkout
 The camera steps outside to a three-quarter view of the coach and the sheet "Review & pay" opens.
-
-![The Review and pay sheet with boarding points, passengers and payment](screenshots/08-checkout.png)
 
 - Boarding point and dropping point, each with its time.
 - Passengers: name, age and Male, Female or Other per seat.
@@ -182,8 +194,6 @@ Every field is optional, and only what you typed is checked. Under the payment o
 
 ### Payment and ticket
 "Confirming your journey" ticks off three steps at 0.7, 1.5 and 2.3 seconds: payment authorised, seats locked on the coach, issuing your e-ticket. Then the camera eases back and the coach speeds away down the track over 4.6 seconds. The ticket appears 2.6 seconds in, once the coach has pulled away.
-
-![The e-ticket with route, passengers, PNR and QR code](screenshots/09-ticket.png)
 
 The e-ticket has the coach, "Booking confirmed", route, boarding and dropping points, passengers, the amount paid, a ten-character PNR made only of letters and digits that can't be mixed up, a QR code and a barcode. "Show this at the door. Boarding closes 10 min before departure." "Download / print" prints only the ticket, "Add to calendar" makes a calendar file in the browser, and "Book another trip" rolls the coach back into the showroom.
 
